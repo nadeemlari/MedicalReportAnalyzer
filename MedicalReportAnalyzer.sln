@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MedicalReportAnalyzer", "MedicalReportAnalyzer\MedicalReportAnalyzer.csproj", "{E07D3BA2-3516-4F9A-A0FF-A06717EC33B4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E07D3BA2-3516-4F9A-A0FF-A06717EC33B4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E07D3BA2-3516-4F9A-A0FF-A06717EC33B4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E07D3BA2-3516-4F9A-A0FF-A06717EC33B4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E07D3BA2-3516-4F9A-A0FF-A06717EC33B4}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
