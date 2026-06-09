@@ -2,11 +2,12 @@
 @using MedicalReportAnalyzer.Services
 @using Microsoft.Extensions.AI
 @using System.IO
+@using DotNetEnv
 @using Markdig
 @inject IMedicalReportParser ReportParser
 @inject MedicalAgentService AgentService
 @inject IConfiguration Configuration
-@inject IJSRuntime JSRuntime
+@inject IJSRuntime JsRuntime
 
 <PageTitle>PulseAgent AI - Medical Report Analyzer</PageTitle>
 
@@ -276,8 +277,8 @@
 </div>
 
 @code {
-    private string? apiKey;
-    private string selectedModel = "gpt-4o-mini";
+     private string? apiKey;
+     private string selectedModel = Env.GetString("MODEL") ?? "inclusionai/ling-2.6-flash";
     private string activeTab = "upload";
     private bool isDragOver = false;
 
@@ -308,24 +309,24 @@
 
     protected override void OnInitialized()
     {
-        // Check environment variable or configuration
-        apiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY");
-        if (string.IsNullOrWhiteSpace(apiKey))
-        {
-            apiKey = Configuration["OpenAI:ApiKey"];
-        }
+        // // Check environment variable or configuration
+        // apiKey = Env.GetString("OPENROUTER_API_KEY");
+        // if (string.IsNullOrWhiteSpace(apiKey))
+        // {
+        //     apiKey = Configuration["OpenAI:ApiKey"];
+        // }
 
-        if (!string.IsNullOrWhiteSpace(apiKey))
-        {
+        // if (!string.IsNullOrWhiteSpace(apiKey))
+        // {
             try
             {
-                AgentService.Configure(apiKey, selectedModel);
+                AgentService.Configure();
             }
             catch (Exception ex)
             {
                 apiConfigError = $"Error initializing service: {ex.Message}";
             }
-        }
+        // }
     }
 
     private void SetActiveTab(string tab)
@@ -336,15 +337,15 @@
     private void ConfigureAgent()
     {
         apiConfigError = null;
-        if (string.IsNullOrWhiteSpace(apiKey))
-        {
-            apiConfigError = "Please enter an OpenAI API key.";
-            return;
-        }
+        // if (string.IsNullOrWhiteSpace(apiKey))
+        // {
+        //     apiConfigError = "Please enter an OpenAI API key.";
+        //     return;
+        // }
 
         try
         {
-            AgentService.Configure(apiKey, selectedModel);
+            AgentService.Configure();
             StateHasChanged();
         }
         catch (Exception ex)
@@ -526,7 +527,7 @@
     {
         try
         {
-            await JSRuntime.InvokeVoidAsync("scrollElementToBottom", "chatMessages");
+            await JsRuntime.InvokeVoidAsync("scrollElementToBottom", "chatMessages");
         }
         catch { }
     }
@@ -539,7 +540,7 @@
         {
             var bytes = System.Text.Encoding.UTF8.GetBytes(analysisResult);
             var base64 = Convert.ToBase64String(bytes);
-            await JSRuntime.InvokeVoidAsync("downloadFileFromBase64", "medical_report_analysis.md", base64);
+            await JsRuntime.InvokeVoidAsync("downloadFileFromBase64", "medical_report_analysis.md", base64);
         }
         catch (Exception ex)
         {

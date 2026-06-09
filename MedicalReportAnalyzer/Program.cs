@@ -1,6 +1,8 @@
+using DotNetEnv;
 using MedicalReportAnalyzer.Components;
 using MedicalReportAnalyzer.Services;
 
+Env.TraversePath().Load();
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -29,3 +31,5 @@ app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
 app.Run();
+
+

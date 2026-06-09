@@ -13,27 +13,28 @@ public class MedicalAgentService
 {
     private ChatClientAgent? _agent;
     private IChatClient? _chatClient;
-    private string? _currentApiKey;
+    // private string? _currentApiKey;
 
     public bool IsConfigured => _agent != null;
 
-    public void Configure(string apiKey, string modelName = "gpt-4o-mini")
+    // public void Configure(string apiKey, string modelName = "gpt-4o-mini")
+    public void Configure()
     {
-        if (string.IsNullOrWhiteSpace(apiKey))
-        {
-            throw new ArgumentException("API key cannot be empty.", nameof(apiKey));
-        }
-
-        if (_currentApiKey == apiKey && _agent != null)
-        {
-            return; // Already configured with this key
-        }
-
-        _currentApiKey = apiKey;
-        
+        // if (string.IsNullOrWhiteSpace(apiKey))
+        // {
+        //     throw new ArgumentException("API key cannot be empty.", nameof(apiKey));
+        // }
+        //
+        // if (_currentApiKey == apiKey && _agent != null)
+        // {
+        //     return; // Already configured with this key
+        // }
+        //
+        // _currentApiKey = apiKey;
+        //
         // Initialize the standard OpenAI ChatClient and convert it to IChatClient
-        var openAIChatClient = new ChatClient(modelName, apiKey);
-        _chatClient = openAIChatClient.AsIChatClient();
+        // var openAIChatClient = AI.OpenRouter.GetChatClient().AsIChatClient();
+        _chatClient = AI.OpenRouter.GetChatClient().AsIChatClient();
 
         // Define system instructions for the medical analyst agent
         var instructions = 
@@ -81,11 +82,10 @@ public class MedicalAgentService
         }
 
         // Create a ChatMessage with Text content and Data content for image
-        var message = new ChatMessage(ChatRole.User, new AIContent[]
-        {
+        var message = new ChatMessage(ChatRole.User, [
             new TextContent("Please analyze this medical report image."),
             new DataContent(imageBytes, contentType)
-        });
+        ]);
 
         // Run the agent with this message
         var response = await _agent.RunAsync(new List<ChatMessage> { message });
