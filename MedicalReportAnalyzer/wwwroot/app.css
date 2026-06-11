@@ -457,11 +457,11 @@ main {
 .main-layout-container {
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
+    min-height: 95vh;
 }
 
 .app-header {
-    height: 4.5rem;
+    height: 2.5rem;
     background: rgba(10, 13, 22, 0.5);
     border-bottom: 1px solid var(--border-glass);
     backdrop-filter: blur(12px);
@@ -471,6 +471,8 @@ main {
     position: sticky;
     top: 0;
     z-index: 100;
+    margin-right: 0 !important;
+    /*border-radius: var(--radius-sm);*/
 }
 
 .header-logo {

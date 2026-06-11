@@ -9,52 +9,52 @@
 @inject IConfiguration Configuration
 @inject IJSRuntime JsRuntime
 
-<PageTitle>PulseAgent AI - Medical Report Analyzer</PageTitle>
+<PageTitle>Pulse Agent AI - Medical Report Analyzer</PageTitle>
 
 <div class="container-fluid py-4">
     <!-- API Key Configuration Bar / Info Card -->
-    <div class="row mb-4">
-        <div class="col-12">
-            <div class="glass-panel d-flex flex-wrap justify-content-between align-items-center gap-3 py-3">
-                <div class="d-flex align-items-center gap-3">
-                    <span class="fs-4">🔑</span>
-                    <div>
-                        <h5 class="mb-0 text-white font-outfit">OpenAI API Connection</h5>
-                        @if (AgentService.IsConfigured)
-                        {
-                            <span class="badge bg-success-light text-success border border-success border-opacity-25 px-2 py-1" style="font-size: 0.8rem;">
-                                Connected (Model: @selectedModel)
-                            </span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-danger-light text-danger border border-danger border-opacity-25 px-2 py-1" style="font-size: 0.8rem;">
-                                API Key Required
-                            </span>
-                        }
-                    </div>
-                </div>
-                <div class="d-flex align-items-center gap-2 flex-grow-1 flex-md-grow-0" style="max-width: 450px;">
-                    <div class="input-group">
-                        <span class="input-group-text bg-dark border-secondary text-muted">API Key</span>
-                        <input type="password" class="form-control" placeholder="sk-..." @bind="apiKey" />
-                        <select class="form-select text-white bg-dark border-secondary" @bind="selectedModel" style="max-width: 140px;">
-                            <option value="gpt-4o-mini">gpt-4o-mini</option>
-                            <option value="gpt-4o">gpt-4o</option>
-                        </select>
-                        <button class="btn btn-glass-primary py-0 px-3" @onclick="ConfigureAgent">Connect</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    @* <div class="row mb-4"> *@
+    @*     <div class="col-12"> *@
+    @*         <div class="glass-panel d-flex flex-wrap justify-content-between align-items-center gap-3 py-3"> *@
+    @*             <div class="d-flex align-items-center gap-3"> *@
+    @*                 <span class="fs-4">🔑</span> *@
+    @*                 <div> *@
+    @*                     <h5 class="mb-0 text-white font-outfit">OpenAI API Connection</h5> *@
+    @*                     @if (AgentService.IsConfigured) *@
+    @*                     { *@
+    @*                         <span class="badge bg-success-light text-success border border-success border-opacity-25 px-2 py-1" style="font-size: 0.8rem;"> *@
+    @*                             Connected (Model: @selectedModel) *@
+    @*                         </span> *@
+    @*                     } *@
+    @*                     else *@
+    @*                     { *@
+    @*                         <span class="badge bg-danger-light text-danger border border-danger border-opacity-25 px-2 py-1" style="font-size: 0.8rem;"> *@
+    @*                             API Key Required *@
+    @*                         </span> *@
+    @*                     } *@
+    @*                 </div> *@
+    @*             </div> *@
+    @*             <div class="d-flex align-items-center gap-2 flex-grow-1 flex-md-grow-0" style="max-width: 450px;"> *@
+    @*                 <div class="input-group"> *@
+    @*                     <span class="input-group-text bg-dark border-secondary text-muted">API Key</span> *@
+    @*                     <input type="password" class="form-control" placeholder="sk-..." @bind="apiKey" /> *@
+    @*                     <select class="form-select text-white bg-dark border-secondary" @bind="selectedModel" style="max-width: 140px;"> *@
+    @*                         <option value="gpt-4o-mini">gpt-4o-mini</option> *@
+    @*                         <option value="gpt-4o">gpt-4o</option> *@
+    @*                     </select> *@
+    @*                     <button class="btn btn-glass-primary py-0 px-3" @onclick="ConfigureAgent">Connect</button> *@
+    @*                 </div> *@
+    @*             </div> *@
+    @*         </div> *@
+    @*     </div> *@
+    @* </div> *@
 
-    @if (!string.IsNullOrWhiteSpace(apiConfigError))
-    {
-        <div class="alert alert-danger mb-4" role="alert">
-            ❌ @apiConfigError
-        </div>
-    }
+    @* @if (!string.IsNullOrWhiteSpace(apiConfigError)) *@
+    @* { *@
+    @*     <div class="alert alert-danger mb-4" role="alert"> *@
+    @*         ❌ @apiConfigError *@
+    @*     </div> *@
+    @* } *@
 
     <!-- Main Workspace Dashboard Grid -->
     <div class="dashboard-grid">
@@ -69,13 +69,13 @@
                 <!-- Tab Headers -->
                 <ul class="nav nav-tabs border-secondary mb-3" id="inputTabs" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link text-white @(activeTab == "upload" ? "active bg-glass border-secondary border-bottom-0" : "border-0")" 
+                        <button class="nav-link @(activeTab == "upload" ? "text-black" : "text-white") @(activeTab == "upload" ? "active bg-glass border-secondary border-bottom-0" : "border-0")" 
                                 @onclick='() => SetActiveTab("upload")'>
                             📁 File Upload
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link text-white @(activeTab == "text" ? "active bg-glass border-secondary border-bottom-0" : "border-0")" 
+                        <button class="nav-link @(activeTab == "text" ? "text-black" : "text-white") @(activeTab == "text" ? "active bg-glass border-secondary border-bottom-0" : "border-0")" 
                                 @onclick='() => SetActiveTab("text")'>
                             📝 Paste Text
                         </button>
